@@ -9,34 +9,34 @@ By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the c
 
 * When the ```viewDidLoad:``` method is called, it init the Magic components.
 
-* By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the `listModel.results`.
+* By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the `listInteractor.results`.
 
 #  implementation
 
-**1) [Optional] implement `initDetailModel` methods and set the detailModel :**
+**1) [Optional] implement `initDetailInteractor` methods and set the detailInteractor :**
 
 ```objective-c
-- (void)initDetailModel
+- (void)initDetailInteractor
 {
-    self.detailModel = [[MyDetailInteractor alloc] init];
+    self.detailInteractor = [[MyDetailInteractor alloc] init];
 }
 ```
-Setting the `detailModel` will make the MagicV2 to first ask the `detailModel` to retrieve his data. When it's done, the `listModel` will be asked to retrieve datas too.
+Setting the `detailInteractor` will make the MagicV2 to first ask the `detailInteractor` to retrieve his data. When it's done, the `listInteractor` will be asked to retrieve datas too.
 Implement the **MagicV2DetailInteractorDelegate** method `magicDetailInteractorDidReceivedResults:
 forLoadingType:` to get informed when the retrieve ended.
 
 
 
-**2) [Required] implement `initListModel` methods and set the listModel :**
+**2) [Required] implement `initListInteractor` methods and set the listInteractor :**
 
 ```objective-c
-- (void)initListModel
+- (void)initListInteractor
 {
-    self.listModel = [[DealV3ListInteractor alloc] initWithDealId:_dealId];
+    self.listInteractor = [[MyListInteractor alloc] init];
 }
 
 ```
-Setting the `listModel` is mandatory. It will be used to poppulate the **UItableView**. The `listModel` handle paging.  
+Setting the `listInteractor` is mandatory. It will be used to poppulate the **UItableView**. The `listInteractor` handle paging.  
 Implement the **MagicV2ListInteractorDelegate** method `magicListInteractorDidReceivedResults:
 forLoadingType:` to get informed when the retrieve ended.
 
@@ -52,19 +52,19 @@ forLoadingType:` to get informed when the retrieve ended.
 
 ```
 
-This view will be added to the `tableHeaderView`. The returned view will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailModel` finish retrieving datas.
+This view will be added to the `tableHeaderView`. The returned view will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailInteractor` finish retrieving datas.
 
 
 
 
-**4) [Required] implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :**
+**4) [Required] implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listInteractor.results` objects :**
 
 ```objective-c
 - (UITableViewCell*)tableViewCellForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
 {
-    if ([self.listModel.results count] > indexPath.row)
+    if ([self.listInteractor.results count] > indexPath.row)
     {
-        id lObject = [self.listModel.results objectAtIndex:indexPath.row];
+        id lObject = [self.listInteractor.results objectAtIndex:indexPath.row];
         
         if ([lObject isKindOfClass:[MyObject class]])
         {
@@ -80,14 +80,14 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 ```
 
 
-**5) [Required] implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :**
+**5) [Required] implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listInteractor.results` objects :**
 
 ```objective-c
 - (UITableViewCell*)tableViewCellHeightForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
 {
-   if ([self.listModel.results count] > indexPath.row)
+   if ([self.listInteractor.results count] > indexPath.row)
     {
-        id lObject = [self.listModel.results objectAtIndex:indexPath.row];
+        id lObject = [self.listInteractor.results objectAtIndex:indexPath.row];
         
         if ([lObject isKindOfClass:[MyObject class]])
         {          
