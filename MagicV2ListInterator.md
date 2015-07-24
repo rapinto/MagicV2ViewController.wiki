@@ -1,6 +1,6 @@
 # Behaviour
 
-This class is the link between your model and the Magic component. It's gettin called at the right time to request datas (from network or coredata for example). It store the current displayed datas.
+This class is the link between your model (where datas are stored) and the Magic component (where datas are displayed). It's getting called at the right time to request datas (from network or coredata for example). It also store the current displayed datas.
 
 
 # Implementation
