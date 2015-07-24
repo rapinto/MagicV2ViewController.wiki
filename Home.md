@@ -22,6 +22,6 @@ Secondly you need to create an **NSObject** inherited from the **MagicV2ListInte
 
 Optionally you can create an **NSObject** inherited from the **MagicV2DetailInteractor**. It will retrieve the **UITableView** header data and then ask the list to update.
 
-Then refer to the [[MagicV2ViewController]], [[MagicV2ListInterator]], [[MagicV2DetailInterator]] page to implement the methods you need.
+Then refer to the [[MagicV2ViewController]], [[MagicV2ListInteractor]], [[MagicV2DetailInteractor]] page to implement the methods you need.
 
 You can customise the empty page loader **UITableViewCell**, the paging **UITableViewCell** (last cell of the **UITableView**) and the "no data" **UITableView** from your **MagicV2ViewController** override.
