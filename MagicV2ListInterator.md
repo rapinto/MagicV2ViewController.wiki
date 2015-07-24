@@ -1,11 +1,15 @@
-**MagicModel** is a subclass of **NSObject**.
+# Implementation
+
+**1) [Required] implement `sendRequest` methods to request datas (from an API, plist, ...). Use the `self.page` and `self.perPage` to retrieve the needed page datas.
+* Call `didReceiveError` if an error occures while requesting datas.
+* Call `didReceiveResults:` with the new items to add to the list (sorted) when you finished to request datas.
+
+**2) [Optional] implement `loadLocalResults` methods to retrieve datas (coredata for example). Use the `self.page` and `self.perPage` to retrieve the needed page datas.
+* Call `didReceiveError` if an error occures while requesting datas.
+* Call `didReceiveResults:` with the new items to add to the list (sorted) when you finished to request datas.
 
 
-# Into your subclass of **MagicViewController**
-
-
-* Override the `sendRequest` methods to request datas (from Coredata or an API). Use the `self.mPage` and `self.mPerPage` as parameters.
-
+* Override the 
 * Call `didReveicedError` if an error occures while requesting datas.
 
 * Call `didReceiveResults:` with a sorted object list when you finished to request datas.
