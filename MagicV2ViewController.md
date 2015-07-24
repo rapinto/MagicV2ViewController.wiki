@@ -118,6 +118,6 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 
 **7) [Optional] override `defaultLoadingCellForTableView:` methods and return your own  UITableViewCell to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.**
 
-**8) [Optional] override `noResultCellForTableView:` methods and return your own  UITableViewCell to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
+**8) [Optional] override `noResultCellForTableView:` methods and return your own  UITableViewCell to customize the no results available message displayed when the list is empty after the Interactors finish requesting.**
 
-**9) [Optional] override `pagingCellForTableView:` methods and return your own  UITableViewCell to customize the UITableView last cell displayed while paging hasn't ended.
+**9) [Optional] override `pagingCellForTableView:` methods and return your own  UITableViewCell to customize the UITableView last cell displayed while paging hasn't ended.**
