@@ -13,7 +13,7 @@ By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the c
 
 #  implementation
 
-**1) [Optional]implement `initDetailModel` methods and set the detailModel :**
+**1) [Optional] implement `initDetailModel` methods and set the detailModel :**
 
 ```objective-c
 - (void)initDetailModel
@@ -27,7 +27,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-**2) [Required]implement `initListModel` methods and set the listModel :**
+**2) [Required] implement `initListModel` methods and set the listModel :**
 
 ```objective-c
 - (void)initListModel
@@ -42,7 +42,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-**3) [Optional]implement `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :**
+**3) [Optional] implement `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :**
 
 ```objective-c
 - (UIView<MagicV2TableHeaderViewDelegate>*)magicTableHeaderView
@@ -57,7 +57,7 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 
 
 
-**4) [Required]implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :**
+**4) [Required] implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :**
 
 ```objective-c
 - (UITableViewCell*)tableViewCellForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -80,7 +80,7 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 ```
 
 
-**5) [Required]implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :**
+**5) [Required] implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :**
 
 ```objective-c
 - (UITableViewCell*)tableViewCellHeightForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -101,7 +101,7 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 
 
 
-**6) [Optional]implement `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :**
+**6) [Optional] implement `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :**
 
 ```objective-c
 - (void)magicListInteractorDidReceivedResults:(MagicV2ListInteractor*)listInteractor forLoadingType:(MagicV2TableViewLoadingType)loadingType
@@ -116,11 +116,8 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 /!\ Don't forget to hide the `UIRefreshControl`.
 
 
-# Customization
+**7) [Optional] override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.**
 
+**8) [Optional] override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
 
-* override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.
-
-* override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
-
-* override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
+**9) [Optional] override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
