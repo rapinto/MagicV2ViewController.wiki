@@ -9,11 +9,6 @@
 * Call `didReceiveResults:` with the new items to add to the list (sorted) when you finished to request datas.
 
 
-* Override the 
-* Call `didReveicedError` if an error occures while requesting datas.
-
-* Call `didReceiveResults:` with a sorted object list when you finished to request datas.
-
 
 # Customization
 
