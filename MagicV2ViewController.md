@@ -3,7 +3,7 @@
 
 #  Into your subclass of **MagicV2ViewController**
 
-## * override the `initDetailModel` methods and set the detailModel :
+## * implement `initDetailModel` methods and set the detailModel :
 
 ```objective-c
 - (void)initDetailModel
@@ -17,7 +17,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-## * override the `initListModel` methods and set the listModel :
+## * implement `initListModel` methods and set the listModel :
 
 ```objective-c
 - (void)initListModel
@@ -26,13 +26,13 @@ forLoadingType:` to get informed when the retrieve ended.
 }
 
 ```
-Setting the `listModel` is mandatory. It will be used to poppulate the **UItableView**. The `listModel` handle paginating.  
+Setting the `listModel` is mandatory. It will be used to poppulate the **UItableView**. The `listModel` handle paging.  
 Implement the **MagicV2ListInteractorDelegate** method `magicListInteractorDidReceivedResults:
 forLoadingType:` to get informed when the retrieve ended.
 
 
 
-## * override the `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :
+## * implement `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :
 
 ```objective-c
 - (UIView<MagicV2TableHeaderViewDelegate>*)magicTableHeaderView
@@ -42,12 +42,12 @@ forLoadingType:` to get informed when the retrieve ended.
 
 ```
 
-This view will be added to the `tableHeaderView`. It will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailModel` finish retrieving datas.
+This view will be added to the `tableHeaderView`. The returned view will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailModel` finish retrieving datas.
 
 
 
 
-## * override the `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :
+## * implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :
 
 ```objective-c
 - (UITableViewCell*)tableViewCellForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -70,7 +70,7 @@ This view will be added to the `tableHeaderView`. It will receive a callback `up
 ```
 
 
-## * override the `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :
+## * implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :
 
 ```objective-c
 - (UITableViewCell*)tableViewCellHeightForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -91,7 +91,7 @@ This view will be added to the `tableHeaderView`. It will receive a callback `up
 
 
 
-## * implement the `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :
+## * implement `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :
 
 ```objective-c
 - (void)magicListInteractorDidReceivedResults:(MagicV2ListInteractor*)listInteractor forLoadingType:(MagicV2TableViewLoadingType)loadingType
