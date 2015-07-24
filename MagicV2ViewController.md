@@ -112,11 +112,11 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 # Customization
 
 
-### override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.
+* override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.
 
-### override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
+* override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
 
-### override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
+* override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
 
 
 
