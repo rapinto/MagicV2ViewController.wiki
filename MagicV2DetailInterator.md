@@ -13,7 +13,7 @@ This class is the link between your model (where datas are stored) and the Magic
 * Call `didReceiveError` if an error occures while requesting datas.
 * Call `didReceiveResult` when you finished to request datas.
 
-**3) loadingType** is an enum indicating if the interactor current requesting status : not loading, init (first request), pull to refresh, paging. 
+**3) loadingType** is an enum indicating if the interactor current requesting status : not loading, init (first request), pull to refresh. 
 
 **4) requestCallDeltaTime** represent the duration between two calls of `sendRequest`. When you set this value you have to override the `loadLocalResults` and set a `requestKey`.
 
