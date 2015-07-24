@@ -1,5 +1,6 @@
 # Behaviour
 
+* If you want to reset the search from the beginning, call the `resetList` method.
 
 # Implementation
 
@@ -24,11 +25,6 @@
 
 **8) requestKey** is an NSString that identify the request. It's used to store the last request call time for cached datas check. It need to be different for each page (2 differents member profile request MUST have 2 differents `requestKey` so you need to use the member id or username).
 
+**9) Override `pagingTriggered` method** to get notified when the paging is triggered. Don't forget to call the super.
 
-* If you want to reset the search from the beginning, call the `resetList` method.
-
-# Getting Pull To Refresh and Paging events
-
-* Override `pagingTriggered` to get notified when the paging is triggered. Don't forget to call the super.
-
-* Override `pullToRefreshTriggered` to get notified when the pull to refresh is triggered. Don't forget to call the super.
+**10) Override `pullToRefreshTriggered` method** to get notified when the pull to refresh is triggered. Don't forget to call the super.
