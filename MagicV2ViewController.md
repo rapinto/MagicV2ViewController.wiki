@@ -112,13 +112,15 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 # Customization
 
 
-* override the `initMagicPullToRefreshView` methods to set your own pull to refresh view or change the default `MagicPullToRefreshView` frame.
+* override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.
 
-* override the `initDefaultPagingTableFooterView` methods to set your own paging table footer view.
+* override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
 
-* override the `initDefaultLoadingView` methods to set your own loading view displayed when no data are available.
+* override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
 
-* override the `MagicTableViewEmptyStateView:` methods and return your custom empty view. Called when a the model finish loading with no results received.
+
+methods to set your own paging table footer view.
+
 
 
 # Behaviour
