@@ -1,6 +1,7 @@
 # Behaviour
 
-* If you want to reset the search from the beginning, call the `resetList` method.
+This class is the link between your model and the Magic component. It's gettin called at the right time to request datas (from network or coredata for example). It store the current displayed datas.
+
 
 # Implementation
 
