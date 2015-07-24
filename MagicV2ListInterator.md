@@ -35,6 +35,6 @@
 
 # Getting Pull To Refresh and Paging events
 
-* Override `magicTableViewDidTriggerPaging:` to get notified when the paging is triggered. Don't forget to call the super.
+* Override `pagingTriggered` to get notified when the paging is triggered. Don't forget to call the super.
 
-* Override `magicPullToRefreshDidTriggerPullToRefresh:` to get notified when the pull to refresh is triggered. Don't forget to call the super.
+* Override `pullToRefreshTriggered` to get notified when the pull to refresh is triggered. Don't forget to call the super.
