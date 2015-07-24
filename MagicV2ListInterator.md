@@ -10,10 +10,15 @@
 
 
 **3) results** is the MutableArray containing sorted **NSObjects**. Those are your results.
+
 **4) page** is the current page.
+
 **5) perPage** is the number of results requested at one time.
-**6) loadingType is an enum indicating if the interactor current requesting status : not loading, init (first request), pull to refresh, paging. 
+
+**6) loadingType** is an enum indicating if the interactor current requesting status : not loading, init (first request), pull to refresh, paging. 
+
 **7) requestCallDeltaTime** represent the duration between two calls of `sendRequest`. When you set this value you have to override the `loadLocalResults` and set a `requestKey`.
+
 **8) requestKey** is an NSString that identify the request. It's used to store the last request call time for cached datas check. It need to be different for each page (2 differents member profile request MUST have 2 differents `requestKey` so you need to use the member id or username).
 
 ```objective-c
