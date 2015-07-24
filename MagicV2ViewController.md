@@ -1,9 +1,9 @@
 **MagicV2ViewController** is a subclass of **UITableViewController**. It's the main class.
 
 
-# Into your subclass of **MagicV2ViewController**
+#  Into your subclass of **MagicV2ViewController**
 
-* override the `initDetailModel` methods and set the detailModel :
+## * override the `initDetailModel` methods and set the detailModel :
 
 ```objective-c
 - (void)initDetailModel
@@ -17,7 +17,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-* override the `initListModel` methods and init and set the listModel :
+## * override the `initListModel` methods and init and set the listModel :
 
 ```objective-c
 - (void)initListModel
@@ -32,7 +32,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-* override the `magicTableHeaderView` methods and set the **UITableView** `tableHeaderView` :
+## * override the `magicTableHeaderView` methods and set the **UITableView** `tableHeaderView` :
 
 ```objective-c
 - (UIView<MagicV2TableHeaderViewDelegate>*)magicTableHeaderView
@@ -47,7 +47,7 @@ This view will be added to the `tableHeaderView`. It will receive a callback `up
 
 
 
-* override the `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :
+## * override the `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :
 
 ```objective-c
 - (UITableViewCell*)tableViewCellForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -69,7 +69,25 @@ This view will be added to the `tableHeaderView`. It will receive a callback `up
 
 ```
 
-This view will be added to the `tableHeaderView`. It will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailModel` finish retrieving datas.
+
+## * override the `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :
+
+```objective-c
+- (UITableViewCell*)tableViewCellHeightForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
+{
+   if ([self.listModel.results count] > indexPath.row)
+    {
+        id lObject = [self.listModel.results objectAtIndex:indexPath.row];
+        
+        if ([lObject isKindOfClass:[MyObject class]])
+        {          
+            return kMyObjectCellHeight;
+        }
+    }
+    return 0.0f;
+}
+
+```
 
 
 
