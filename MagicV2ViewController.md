@@ -1,14 +1,15 @@
 **MagicV2ViewController** is a subclass of **UITableViewController**. It's the main class.
 
 
+
 # Behaviour
 
+* The MagicV2 handle cache with Datas validity duration. Cache is used for both Detail and List Interactors. If a specific duration (in seconds) is set, the Interactor will be asked to retrieve cached datas instead of requesting new datas.
+By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the cache.
 
 * When the ```viewDidLoad:``` method is called, it init the Magic components.
 
 * By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the `listModel.results`.
-
-* By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the cache. The MagicV2 handle cache with Datas validity duration. Cache is used for both Detail and List Interactors. If a specific duration (in seconds) is set, the Interactor will be asked to retrieve cached datas instead of requesting new datas.
 
 
 
