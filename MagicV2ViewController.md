@@ -17,7 +17,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-## * override the `initListModel` methods and init and set the listModel :
+## * override the `initListModel` methods and set the listModel :
 
 ```objective-c
 - (void)initListModel
@@ -32,7 +32,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-## * override the `magicTableHeaderView` methods and set the **UITableView** `tableHeaderView` :
+## * override the `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :
 
 ```objective-c
 - (UIView<MagicV2TableHeaderViewDelegate>*)magicTableHeaderView
@@ -91,16 +91,23 @@ This view will be added to the `tableHeaderView`. It will receive a callback `up
 
 
 
+## * implement the `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :
+
+```objective-c
+- (void)magicListInteractorDidReceivedResults:(MagicV2ListInteractor*)listInteractor forLoadingType:(MagicV2TableViewLoadingType)loadingType
+{
+    [self.tableView reloadData];
+    
+    [self.refreshControl endRefreshing];
+}
+
+```
+
+/!\ Don't forget to hide the `UIRefreshControl`.
 
 
 
-* override the `tableView:cellForRowAtIndexPath:` methods to create your own cell.
 
-
-* override the `tableView:heightForRowAtIndexPath:` 
-methods to set your cells height.
-
-* in your view controller .xib, add a **UITableView**, override its class to **MagicTableView**. Link the reference outlet to your view controller `mTableView` variable. Link your view controller as the **UITableViewDelegate** and the **UITableViewDataSource**.
 
 # Customization
 
