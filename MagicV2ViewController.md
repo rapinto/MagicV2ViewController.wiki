@@ -8,8 +8,7 @@
 ```objective-c
 - (void)initDetailModel
 {
-    MyDetailInteractor* lModel = [[MyDetailInteractor alloc] init];
-    self.detailModel = lModel;
+    self.detailModel = [[MyDetailInteractor alloc] init];
 }
 ```
 Setting the `detailModel` will make the MagicV2 to first ask the `detailModel` to retrieve his data. When it's done, the `listModel` will be asked to retrieve datas too.
@@ -17,23 +16,60 @@ Implement the **MagicV2DetailInteractorDelegate** method `magicDetailInteractorD
 forLoadingType:` to get informed when the retrieve ended.
 
 
-* override the `initListModel` methods and init and set the Magic Model :
+
+* override the `initListModel` methods and init and set the listModel :
 
 ```objective-c
-- (void)initDetailModel
+- (void)initListModel
 {
-    MyDetailInteractor* lModel = [[MyDetailInteractor alloc] init];
-    self.detailModel = lModel;
+    self.listModel = [[DealV3ListInteractor alloc] initWithDealId:_dealId];
 }
+
 ```
-Setting the `detailModel` will make the MagicV2 to first ask the `detailModel` to retrieve his data. When it's done, the `listModel` will be asked to retrieve datas too.
-Implement the **MagicV2DetailInteractorDelegate** method `magicDetailInteractorDidReceivedResults:
+Setting the `listModel` is mandatory. It will be used to poppulate the **UItableView**. The `listModel` handle paginating.  
+Implement the **MagicV2ListInteractorDelegate** method `magicListInteractorDidReceivedResults:
 forLoadingType:` to get informed when the retrieve ended.
 
 
 
+* override the `magicTableHeaderView` methods and set the **UITableView** `tableHeaderView` :
+
+```objective-c
+- (UIView<MagicV2TableHeaderViewDelegate>*)magicTableHeaderView
+{
+    return mYHeaderView;
+}
+
+```
+
+This view will be added to the `tableHeaderView`. It will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailModel` finish retrieving datas.
 
 
+
+
+* override the `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :
+
+```objective-c
+- (UITableViewCell*)tableViewCellForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
+{
+    if ([self.listModel.results count] > indexPath.row)
+    {
+        id lObject = [self.listModel.results objectAtIndex:indexPath.row];
+        
+        if ([lObject isKindOfClass:[MyObject class]])
+        {
+            return [TableViewCellGenerator tableViewCellForTableView:tableView object:MyObject];
+        }
+    }
+    
+    UITableViewCell* lCell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"bugCell"];
+    lCell.textLabel.text = @"test cell";
+    return lCell;
+}
+
+```
+
+This view will be added to the `tableHeaderView`. It will receive a callback `updateMagicHeaderViewForMagicController:` when the `detailModel` finish retrieving datas.
 
 
 
