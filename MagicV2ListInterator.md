@@ -1,3 +1,6 @@
+# Behaviour
+
+
 # Implementation
 
 **1) [Required] implement `sendRequest` methods** to request datas (from an API, plist, ...). Use the `self.page` and `self.perPage` to retrieve the needed page datas.
@@ -21,14 +24,6 @@
 
 **8) requestKey** is an NSString that identify the request. It's used to store the last request call time for cached datas check. It need to be different for each page (2 differents member profile request MUST have 2 differents `requestKey` so you need to use the member id or username).
 
-```objective-c
-- (void)loadLocalResults
-{
-    NSArray* lManuallyRequestedObject;
-    
-    self.mResults = [NSMutableArray arrayWithArray:lManuallyRequestedObject];
-}
-```
 
 * If you want to reset the search from the beginning, call the `resetList` method.
 
