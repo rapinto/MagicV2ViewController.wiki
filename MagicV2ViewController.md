@@ -13,7 +13,7 @@ By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the c
 
 #  implementation
 
-### * implement `initDetailModel` methods and set the detailModel :
+**implement `initDetailModel` methods and set the detailModel :**
 
 ```objective-c
 - (void)initDetailModel
@@ -27,7 +27,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-### implement `initListModel` methods and set the listModel :
+**implement `initListModel` methods and set the listModel :**
 
 ```objective-c
 - (void)initListModel
@@ -42,7 +42,7 @@ forLoadingType:` to get informed when the retrieve ended.
 
 
 
-### implement `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :
+**implement `magicTableHeaderView` methods and return the **UITableView** `tableHeaderView` :**
 
 ```objective-c
 - (UIView<MagicV2TableHeaderViewDelegate>*)magicTableHeaderView
@@ -57,7 +57,7 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 
 
 
-### implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :
+**implement `tableViewCellForTableView:forIndexPath:` methods and return cells according to the `listModel.results` objects :**
 
 ```objective-c
 - (UITableViewCell*)tableViewCellForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -80,7 +80,7 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 ```
 
 
-### implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :
+**implement `tableViewCellHeightForTableView:forIndexPath:` methods and return cells height according to the `listModel.results` objects :**
 
 ```objective-c
 - (UITableViewCell*)tableViewCellHeightForTableView:(UITableView*)tableView forIndexPath:(NSIndexPath*)indexPath
@@ -101,7 +101,7 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 
 
 
-### implement `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :
+**implement `magicListInteractorDidReceivedResults:forLoadingType:` methods to update your view when the list data retrieving finish :**
 
 ```objective-c
 - (void)magicListInteractorDidReceivedResults:(MagicV2ListInteractor*)listInteractor forLoadingType:(MagicV2TableViewLoadingType)loadingType
