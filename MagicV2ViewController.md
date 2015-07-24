@@ -1,6 +1,29 @@
 **MagicV2ViewController** is a subclass of **UITableViewController**. It's the main class.
 
 
+# Behaviour
+
+
+* When the ```viewDidLoad:``` method is called, it init the Magic components.
+
+* By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the `listModel.results`.
+
+* By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the cache. The MagicV2 handle cache with Datas validity duration. Cache is used for both Detail and List Interactors. If a specific duration (in seconds) is set, the Interactor will be asked to retrieve cached datas instead of requesting new datas.
+
+
+
+# Customization
+
+
+* override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.
+
+* override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
+
+* override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
+
+
+
+
 #  Into your subclass of **MagicV2ViewController**
 
 ### * implement `initDetailModel` methods and set the detailModel :
@@ -104,29 +127,3 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 ```
 
 /!\ Don't forget to hide the `UIRefreshControl`.
-
-
-
-
-
-# Customization
-
-
-* override `defaultLoadingCellForTableView:` methods and return your own  **UITableViewCell** to customize the default loading cell displayed when the list is empty and interactors are retrieving datas.
-
-* override `noResultCellForTableView:` methods and return your own  **UITableViewCell** to customize the no results available message displayed when the list is empty after the Interactors finish requesting.
-
-* override `pagingCellForTableView:` methods and return your own  **UITableViewCell** to customize the UITableView last cell displayed while paging hasn't ended.
-
-
-
-
-
-# Behaviour
-
-
-* When the ```viewDidLoad:``` method is called, it init the Magic components.
-
-* By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the `listModel.results`.
-
-* By default, cache isn't enabled. See [[MagicV2DetailInteractor]] to enable the cache. The MagicV2 handle cache with Datas validity duration. Cache is used for both Detail and List Interactors. If a specific duration (in seconds) is set, the Interactor will be asked to retrieve cached datas instead of requesting new datas.
