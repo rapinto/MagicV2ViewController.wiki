@@ -127,6 +127,6 @@ This view will be added to the `tableHeaderView`. The returned view will receive
 
 * When the ```viewDidLoad:``` method is called, it init the Magic components.
 
-* By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the **listModel** `results`.
+* By default the **MagicV2ViewController** handle the `tableView:numberOfRowsInSection:` method by returning the number of objects contained into the `listModel.results`.
 
 * If you override the `scrollViewDidScroll:` or the `scrollViewDidEndDragging:`, don't forget to call the **MagicViewController** methods. 
